@@ -108,7 +108,7 @@ export const projects: Project[] = [
     slug: 'craft-mcp', title: 'Craft MCP', tagline: 'Connect AI agents to Craft CMS',
     description: 'I created Craft MCP, published as MCP - All in one on the Craft Plugin Store. It lets AI agents such as Cursor, Claude Code, and Codex read and manage Craft CMS content with controlled permissions.',
     metaDescription: 'Jahid Hasan created Craft MCP, a Craft CMS plugin that connects AI agents to website content with scoped permissions, OAuth, and draft-first editing.',
-    year: '2026 - Present', role: 'Creator & Developer', stack: ['PHP', 'Craft CMS', 'MCP', 'AI Agents', 'OAuth 2.0'],
+    year: '2026', role: 'Creator & Developer', stack: ['PHP', 'Craft CMS', 'MCP', 'AI Agents', 'OAuth 2.0'],
     href: 'https://plugins.craftcms.com/craft-mcp', linkLabel: 'plugins.craftcms.com',
     icon: craftMcpIcon,
     gradient: 'from-indigo-500 to-violet-600', featured: true, badge: 'Independent project', ownProject: true,
