@@ -1,0 +1,303 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import { stackGroups, coreStack } from '../data/site';
+interface Props { level?: 'h2' | 'h3'; }
+const { level: Heading = 'h3' } = Astro.props;
+
+const primary = [
+  { name: 'OpenAI', label: 'OpenAI' },
+  { name: 'Claude', label: 'Claude' },
+  { name: 'AI Agents', label: 'AI Agents' },
+  { name: 'TypeScript', label: 'TypeScript' },
+  { name: 'React', label: 'React' },
+  { name: 'Next.js', label: 'Next.js' },
+  { name: 'Python', label: 'Python' },
+  { name: 'Node.js', label: 'Node.js' },
+  { name: 'PostgreSQL', label: 'PostgreSQL' },
+  { name: 'Amazon Web Services (AWS)', label: 'AWS' },
+  { name: 'Docker', label: 'Docker' },
+  { name: 'Craft CMS', label: 'Craft CMS' },
+];
+
+const groups = stackGroups.map(g => ({
+  ...g,
+  items: [...g.items].sort((a, b) => Number(coreStack.has(b)) - Number(coreStack.has(a))),
+}));
+---
+<div class="space-y-3">
+  <section class="expertise relative isolate overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-zinc-950 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white">
+    <canvas class="water" aria-hidden="true"></canvas>
+    <div>
+      <Heading class="expertise-heading text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">Turning complex problems into successful products.</Heading>
+      <p class="mt-3 w-full text-sm leading-6 text-zinc-700 dark:text-zinc-200">I'm an AI and full-stack engineer with 8+ years of experience solving real-world problems. I work with teams and customers to understand their needs, then design, build and ship accessible, search-friendly products from idea to launch.</p>
+    </div>
+    <ul class="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
+      {primary.map(item => (
+        <li class="group flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-zinc-200/80 bg-white/80 px-1.5 py-3.5 text-center transition duration-200 hover:bg-white motion-reduce:transition-none sm:flex-row sm:justify-start sm:gap-2.5 sm:px-3 sm:text-left dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:bg-zinc-800">
+          <BrandIcon name={item.name} class="size-5" />
+          <span class="max-w-full text-xs leading-4 font-medium text-zinc-900 sm:text-[13px] dark:text-zinc-100">{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/60">
+    {groups.map(g => (
+      <section class="grid gap-3 p-4 sm:grid-cols-[144px_minmax(0,1fr)] sm:gap-4 sm:px-5 sm:py-4">
+        <Heading class="text-[13px] leading-5 font-semibold tracking-tight text-zinc-900 sm:pt-1 dark:text-zinc-100">{g.label}</Heading>
+        <ul class="flex flex-wrap gap-1.5">
+          {g.items.map(item => (
+            <li class:list={[
+              'inline-flex max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs leading-4 transition-colors',
+              coreStack.has(item)
+                ? 'bg-zinc-100 font-medium text-zinc-900 ring-1 ring-zinc-200 ring-inset dark:bg-zinc-800 dark:text-zinc-50 dark:ring-zinc-700'
+                : 'font-normal text-zinc-600 ring-1 ring-zinc-200/70 ring-inset dark:text-zinc-300 dark:ring-zinc-800',
+            ]}>
+              <BrandIcon name={item} class="size-3.5" />{item}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .expertise {
+    container-type: inline-size;
+  }
+  @media (min-width: 640px) {
+    .expertise {
+      padding: 2rem;
+    }
+    .expertise :global(.expertise-heading) {
+      font-size: 2.5rem;
+      line-height: 1.1;
+      white-space: normal;
+      letter-spacing: -0.035em;
+    }
+  }
+  :global(.dark) .expertise :global(svg[fill="#4169E1"]) {
+    fill: #8fb0ff;
+  }
+  .water {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const vertex = `
+    attribute vec2 position;
+    void main() { gl_Position = vec4(position, 0.0, 1.0); }
+  `;
+  const fragment = `
+    precision mediump float;
+    uniform vec2 resolution;
+    uniform float time;
+    uniform float dark;
+    uniform vec3 ripples[5];
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / resolution;
+      vec2 p = vec2(uv.x, uv.y * resolution.y / resolution.x) * 3.4;
+      float ripple = 0.0;
+      for (int i = 0; i < 5; i++) {
+        vec3 r = ripples[i];
+        float age = time - r.z;
+        if (age >= 0.0 && age < 3.5) {
+          float d = length(p - r.xy);
+          float wave = d - age * 1.65;
+          ripple += sin(wave * 12.0) * exp(-wave * wave * 5.0) * exp(-age * 1.15);
+        }
+      }
+
+      float x = uv.x;
+      float y = uv.y;
+      float wave1 = 0.72 + 0.10 * sin(x * 4.5 + time * 0.22) + 0.04 * sin(x * 8.0 - time * 0.16);
+      float wave2 = 0.38 + 0.12 * sin(x * 4.0 - time * 0.18 + 1.8) + 0.03 * cos(x * 7.0 + time * 0.14);
+      float layer1 = 1.0 - smoothstep(wave1 - 0.18, wave1 + 0.18, y);
+      float layer2 = 1.0 - smoothstep(wave2 - 0.20, wave2 + 0.20, y);
+      float water = layer1 * 0.55 + layer2 * 0.45;
+
+      vec3 pale = vec3(0.975, 0.976, 0.978);
+      pale -= vec3(0.065, 0.052, 0.040) * water;
+      pale -= vec3(0.018) * ripple;
+
+      vec3 deep = vec3(0.065, 0.065, 0.070);
+      deep += vec3(0.035, 0.050, 0.055) * water;
+      deep += vec3(0.018) * ripple;
+
+      gl_FragColor = vec4(mix(pale, deep, dark), 1.0);
+    }
+  `;
+
+  let cleanup: (() => void) | undefined;
+
+  function initWater() {
+    cleanup?.();
+    cleanup = undefined;
+    const panel = document.querySelector<HTMLElement>('.expertise');
+    const canvas = panel?.querySelector<HTMLCanvasElement>('.water');
+    if (!panel || !canvas) return;
+
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+    if (!gl) {
+      canvas.style.display = 'none';
+      return;
+    }
+
+    const compile = (type: number, source: string) => {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn(gl.getShaderInfoLog(shader));
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    };
+    const vs = compile(gl.VERTEX_SHADER, vertex);
+    const fs = compile(gl.FRAGMENT_SHADER, fragment);
+    const program = gl.createProgram();
+    if (!vs || !fs || !program) {
+      canvas.style.display = 'none';
+      return;
+    }
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      canvas.style.display = 'none';
+      return;
+    }
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+    const resolutionLoc = gl.getUniformLocation(program, 'resolution');
+    const timeLoc = gl.getUniformLocation(program, 'time');
+    const darkLoc = gl.getUniformLocation(program, 'dark');
+    const rippleLoc = gl.getUniformLocation(program, 'ripples[0]');
+    const ripples = new Float32Array(15);
+    for (let i = 0; i < 5; i++) ripples[i * 3 + 2] = -100;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let elapsed = 4;
+    let previous = 0;
+    let frame = 0;
+    let visible = false;
+    let lost = false;
+    let rippleIndex = 0;
+    let lastRipple = 0;
+
+    const draw = () => {
+      if (lost) return;
+      gl.uniform2f(resolutionLoc, canvas.width, canvas.height);
+      gl.uniform1f(timeLoc, elapsed);
+      gl.uniform1f(darkLoc, document.documentElement.classList.contains('dark') ? 1 : 0);
+      gl.uniform3fv(rippleLoc, ripples);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    const tick = (now: number) => {
+      frame = 0;
+      if (!visible || document.hidden || reduced.matches || lost) return;
+      if (!previous) previous = now;
+      const delta = now - previous;
+      if (delta >= 1000 / 30) {
+        elapsed += Math.min(delta, 100) / 1000;
+        previous = now;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = 0;
+      draw();
+      if (visible && !document.hidden && !reduced.matches && !lost) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    const updateSize = () => {
+      const rect = panel.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(rect.width * scale));
+      canvas.height = Math.max(1, Math.round(rect.height * scale));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      draw();
+    };
+    const resize = new ResizeObserver(updateSize);
+    resize.observe(panel);
+    updateSize();
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    intersection.observe(panel);
+
+    const theme = new MutationObserver(draw);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    const addRipple = (event: PointerEvent) => {
+      if (reduced.matches || lost) return;
+      const now = performance.now();
+      if (event.type === 'pointermove' && now - lastRipple < 450) return;
+      lastRipple = now;
+      const rect = panel.getBoundingClientRect();
+      const offset = rippleIndex * 3;
+      ripples[offset] = ((event.clientX - rect.left) / rect.width) * 3.4;
+      ripples[offset + 1] = (1 - (event.clientY - rect.top) / rect.height) * (rect.height / rect.width) * 3.4;
+      ripples[offset + 2] = elapsed;
+      rippleIndex = (rippleIndex + 1) % 5;
+    };
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      lost = true;
+      canvas.style.display = 'none';
+      sync();
+    };
+
+    panel.addEventListener('pointermove', addRipple, { passive: true });
+    panel.addEventListener('pointerdown', addRipple, { passive: true });
+    canvas.addEventListener('webglcontextlost', onLost);
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+
+    cleanup = () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      intersection.disconnect();
+      theme.disconnect();
+      panel.removeEventListener('pointermove', addRipple);
+      panel.removeEventListener('pointerdown', addRipple);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      document.removeEventListener('visibilitychange', sync);
+      reduced.removeEventListener('change', sync);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    };
+  }
+
+  document.addEventListener('astro:page-load', initWater);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

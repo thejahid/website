@@ -2,11 +2,19 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projects } from '../../data/site';
+
+const products = projects.filter(p => !p.clientWebsite);
+const websites = projects.filter(p => p.clientWebsite);
 ---
-<BaseLayout title="Works" description="Selected work by Jahid Hasan: SolspaceAI, Craft Freeform, Craft Calendar, and headless commerce & CMS builds.">
+<BaseLayout title="AI and Web Development Projects" description="Explore Jahid Hasan's software products, including Craft Freeform, used on 10,000+ websites, Craft Calendar, Craft AI Assistant, Form Monitor, and Craft MCP.">
   <section class="pt-4">
     <h1 class="text-2xl font-bold tracking-tight">Works</h1>
-    <p class="mt-2 text-[15px] leading-7 text-zinc-500 dark:text-zinc-400">AI platforms, SaaS products, plugins used on 10,000+ sites, and a decade of headless builds, from Craft CMS and Sanity to Shopify.</p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">{projects.map(p => <ProjectCard project={p} />)}</div>
+    <p class="mt-2 text-[15px] leading-7 text-zinc-500 dark:text-zinc-400">AI products, CMS plugins, developer tools, and client websites, including Craft Freeform, used on 10,000+ websites.</p>
+    <h2 class="mt-10 mb-5 text-base font-semibold tracking-tight">Products</h2>
+    <div class="grid gap-4 sm:grid-cols-2">{products.map(p => <ProjectCard project={p} />)}</div>
+  </section>
+  <section id="client-websites" class="mt-14 scroll-mt-8">
+    <h2 class="mb-5 text-base font-semibold tracking-tight">Client Websites</h2>
+    <div class="grid gap-4 sm:grid-cols-2">{websites.map(p => <ProjectCard project={p} />)}</div>
   </section>
 </BaseLayout>

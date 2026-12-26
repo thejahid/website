@@ -4,5 +4,5 @@ const { title, href } = Astro.props;
 ---
 <div class="mb-5 flex items-end justify-between">
   <h2 class="text-base font-semibold tracking-tight">{title}</h2>
-  {href && <a href={href} class="text-sm text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-50">See all →</a>}
+  {href && <a href={href.endsWith('/') ? href : `${href}/`} class="text-sm text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-50">See all →</a>}
 </div>

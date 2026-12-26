@@ -9,7 +9,7 @@ Clean, content-first layout: hero, social cards, Journey, Works and Tech Stack.
 - [Astro 5](https://astro.new): static-first, near-zero JS, View Transitions
 - Tailwind CSS 4 + TypeScript, Inter variable font
 - sitemap (`@astrojs/sitemap`)
-- Image optimization via `astro:assets` (Sharp), Person JSON-LD, dark/light theme
+- Image optimization via `astro:assets` (Sharp), structured data, AI-readable profile files, dark/light theme
 
 ## Develop
 
@@ -29,4 +29,4 @@ pnpm check
 
 ## Pages
 
-`/` · `/works` · `/works/[slug]` · `/journey` · `/stack` · `/404`
+`/` · `/works` · `/works/[slug]` · `/journey` · `/404`

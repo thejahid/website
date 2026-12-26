@@ -1,0 +1,20 @@
+---
+import { brandIcons } from '../data/icons';
+interface Props { icons: string[]; detail?: boolean; }
+const { icons, detail = false } = Astro.props;
+---
+<div role="img" aria-label={`${icons.join(', ')} icons`} class:list={["flex items-center justify-center", detail ? "gap-3 sm:gap-5" : "gap-3 transition group-hover:scale-105"]}>
+  {icons.map(name => {
+    const icon = brandIcons[name];
+    return (
+      <span class:list={[
+        "flex shrink-0 items-center justify-center rounded-[24%] border border-white/10 bg-zinc-950/70 shadow-xl shadow-black/20",
+        detail ? "size-16 sm:size-28" : "size-16 sm:size-[4.5rem]",
+      ]}>
+        <svg viewBox={icon.viewBox ?? '0 0 24 24'} fill={`#${icon.hex}`} aria-hidden="true" class:list={[detail ? "size-9 sm:size-16" : "size-9 sm:size-10"]}>
+          <path d={icon.path} />
+        </svg>
+      </span>
+    );
+  })}
+</div>

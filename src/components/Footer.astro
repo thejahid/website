@@ -13,13 +13,13 @@ import { site, socials } from '../data/site';
       <nav class="flex gap-8 text-sm" aria-label="Footer">
         <div class="flex flex-col gap-2">
           <span class="text-xs font-medium tracking-wider text-zinc-400 uppercase">Pages</span>
-          <a class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href="/works">Works</a>
-          <a class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href="/journey">Journey</a>
-          <a class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href="/stack">Stack</a>
+          <a class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href="/works/">Works</a>
+          <a class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href="/journey/">Journey</a>
+          <a class="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href="/#tech-stack">Stack</a>
         </div>
         <div class="flex flex-col gap-2">
           <span class="text-xs font-medium tracking-wider text-zinc-400 uppercase">Elsewhere</span>
-          {socials.map(s => <a class="inline-flex items-center gap-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"><BrandIcon name={s.label} class="size-3.5" />{s.label}</a>)}
+          {socials.map(s => <a class="inline-flex items-center gap-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'me noreferrer' : undefined}><BrandIcon name={s.label} class="size-3.5" />{s.label}</a>)}
         </div>
       </nav>
     </div>

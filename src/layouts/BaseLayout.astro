@@ -3,20 +3,27 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, projects } from '../data/site';
+import { getImage } from 'astro:assets';
+import { buildStructuredData, profileDescription } from '../lib/seo';
 
-interface Props { title?: string; description?: string; }
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url,
-  image: ogImage.toString(), description: site.description,
-  email: `mailto:${site.email}`, jobTitle: site.role,
-  sameAs: ['https://github.com/thejahid', 'https://www.linkedin.com/in/inthejahid'],
-  worksFor: { '@type': 'Organization', name: 'Solspace' },
-};
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title, description = profileDescription, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | AI Software Engineer & Full-Stack Developer`;
+const rawPath = Astro.url.pathname;
+const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const isNotFound = noindex;
+const canonical = new URL(path, Astro.site);
+const project = projects.find(p => path === `/works/${p.slug}/`);
+const socialImage = project?.image ?? project?.gallery?.[0].src;
+const projectImage = socialImage
+  ? await getImage({ src: socialImage, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: 82 })
+  : undefined;
+const ogImage = new URL(projectImage?.src ?? '/og.png', site.url);
+const ogWidth = 1200;
+const ogHeight = 630;
+const ogAlt = projectImage && project ? `${project.title} | ${site.name}` : `${site.name} | ${site.role}`;
+const jsonLd = buildStructuredData(path, pageTitle, description, projectImage?.src);
 ---
 <!doctype html>
 <html lang="en" class="scroll-smooth">
@@ -26,32 +33,35 @@ const jsonLd = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={isNotFound ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title={`${site.name} profile summary`} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={path === '/' ? 'profile' : 'website'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name} | ${site.role}`} />
+    <meta property="og:image:type" content={projectImage ? 'image/jpeg' : 'image/png'} />
+    <meta property="og:image:width" content={String(ogWidth)} />
+    <meta property="og:image:height" content={String(ogHeight)} />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={`${site.name} | ${site.role}`} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {!isNotFound && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\u003c')} />}
     <script is:inline>
       const t = localStorage.getItem('theme');
       if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');

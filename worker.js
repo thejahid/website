@@ -10,6 +10,9 @@ export default {
       url.hostname = 'thejahid.com';
       return Response.redirect(url.toString(), 301);
     }
+    if (url.pathname === '/stack' || url.pathname === '/stack/') {
+      return Response.redirect(new URL('/#tech-stack', url.origin).toString(), 301);
+    }
     if (url.pathname === '/api/contributions') {
       if (request.method !== 'GET') {
         return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET' } });
