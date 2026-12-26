@@ -26,7 +26,7 @@ export const site = {
   employer: 'Software Engineer at Solspace',
   description: 'AI Software Engineer at Solspace. I build the AI layer behind products used on 10,000+ websites, connecting OpenAI, Anthropic and Gemini behind one API.',
   intro:
-    "Hey! I'm an AI software engineer with 7+ years building web apps, SaaS platforms and headless CMS sites. Driven by a passion for technology, I enjoy solving complex problems and crafting innovative software that helps businesses succeed. At Solspace I build the AI layer behind products used on 10,000+ websites, connecting OpenAI, Anthropic and Gemini behind one API, from the model layer to the interface people actually use.",
+    "Hey! I'm an AI software engineer with 8+ years building web apps, SaaS platforms and headless CMS sites. Driven by a passion for technology, I enjoy solving complex problems and crafting innovative software that helps businesses succeed. At Solspace I build the AI layer behind products used on 10,000+ websites, connecting OpenAI, Anthropic and Gemini behind one API, from the model layer to the interface people actually use.",
 };
 
 export const socials = [
